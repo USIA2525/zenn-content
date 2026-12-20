@@ -1,5 +1,5 @@
 ---
-title: "Proxmox 非特権 LXC で MCP サーバを完全隔離検証：systemd サンドボックス vs Docker Compose の実測比較"
+title: "Proxmox 非特権 LXC で MCP サーバを隔離検証：systemd vs Docker 実測比較"
 type: "tech"
 topics: ["proxmox", "lxc", "mcp", "security", "docker"]
 published: true
