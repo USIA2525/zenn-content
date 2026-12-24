@@ -74,6 +74,8 @@ nvml.nvmlShutdown()
 
 ※ 1 回目の計測で `pl150` のみ待機混入による外れ値（平均 95.6W / 2.093 J/token）が出たため、`pl150` は単独再計測したクリーンな実測値を採用しています。
 
+![RTX 2070 5プロファイル比較](/images/rtx2070_5profiles_comparison.png)
+
 | Profile | PL (W) | MaxClk | Offset | Avg W | Peak Temp | TTFT (ms) | tok/s | J/token | 精度 (出力済) | 決定性一致 | Xid | 24h稼働試算(円/月) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **stock** | 175W | auto | 0 | 165.1 | 66.8°C | 7397.7 | 94.18 | 1.896 | 80.0% (16/16) | 100% (16/16) | 0 | 3,685 |
@@ -91,6 +93,8 @@ nvml.nvmlShutdown()
 ## 実測②：Linux 擬似アンダーボルトの限界探索（`+0`〜`+150MHz`）
 
 次に、`PL=125W`・`MaxClk=1350MHz` で固定したまま、NVML コアオフセットを `0 → +80 → +100 → +120 → +150 MHz` へ段階的に引き上げ、消費電力の変化と `Xid` エラー・決定性崩れの境界を検証しました。
+
+![RTX 2070 Linux擬似アンダーボルト推移](/images/rtx2070_undervolt_sweep.png)
 
 | Profile | Offset | Avg W | Peak Temp | TTFT (ms) | tok/s | J/token | 精度 (出力済) | 決定性一致 | Xid | 24h稼働試算(円/月) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
